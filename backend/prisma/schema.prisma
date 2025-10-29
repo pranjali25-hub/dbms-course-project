@@ -7,8 +7,8 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider = "mysql"
+  url      = env("DATABASE_URL") // connection string will come from .env file
 }
 
 // User model for both students and teachers
@@ -104,4 +104,3 @@ model StudentAnswer {
   @@unique([studentExamId, questionId])
   @@map("student_answers")
 }
-
