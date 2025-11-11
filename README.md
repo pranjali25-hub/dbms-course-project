@@ -272,3 +272,25 @@ For support and questions, please open an issue in the repository.
 ---
 
 **Happy Learning! 🎓**
+
+---
+
+## Quick Setup (backend)
+
+1. Copy the example env: cp backend/.env.example backend/.env and update values (DATABASE_URL, JWT_SECRET).
+2. Install dependencies (backend): cd backend && npm install
+3. Generate Prisma client: 
+px prisma generate  (or 
+pm run prisma:generate)
+4. Run migrations (creates tables): 
+px prisma migrate dev --name init (or 
+pm run prisma:migrate)
+5. Start server: 
+pm run dev (development) or 
+pm start (production)
+
+If you use Docker, update environment variables in the compose file or use a .env file.
+
+Notes & Recommendations:
+- Add a prisma seed script (prisma/seed.js) to populate demo users and exams for a teacher demo.
+- Make sure MySQL is running and the credentials in DATABASE_URL are correct.

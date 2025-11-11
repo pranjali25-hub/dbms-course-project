@@ -1,8 +1,5 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../node_modules/.prisma/client"
 }
 
@@ -21,26 +18,23 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  // Relations
   examsCreated    Exam[]        @relation("ExamCreator")
   studentExams    StudentExam[] @relation("StudentExams")
 
   @@map("users")
 }
 
-// Exam model
 model Exam {
   id            String   @id @default(cuid())
   title         String
   subject       String
   totalMarks    Int
   passingMarks  Int
-  duration      Int      // Duration in minutes
+  duration      Int
   teacherId     String
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  // Relations
   teacher       User       @relation("ExamCreator", fields: [teacherId], references: [id], onDelete: Cascade)
   questions     Question[]
   studentExams  StudentExam[]
@@ -48,7 +42,6 @@ model Exam {
   @@map("exams")
 }
 
-// Question model
 model Question {
   id           String   @id @default(cuid())
   questionText String
@@ -61,14 +54,12 @@ model Question {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  // Relations
-  exam         Exam          @relation(fields: [examId], references: [id], onDelete: Cascade)
+  exam          Exam          @relation(fields: [examId], references: [id], onDelete: Cascade)
   studentAnswers StudentAnswer[]
 
   @@map("questions")
 }
 
-// StudentExam model to track student attempts
 model StudentExam {
   id        String   @id @default(cuid())
   studentId String
@@ -80,7 +71,6 @@ model StudentExam {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  // Relations
   student   User           @relation("StudentExams", fields: [studentId], references: [id], onDelete: Cascade)
   exam      Exam           @relation(fields: [examId], references: [id], onDelete: Cascade)
   answers   StudentAnswer[]
@@ -89,7 +79,6 @@ model StudentExam {
   @@map("student_exams")
 }
 
-// StudentAnswer model to store individual question answers
 model StudentAnswer {
   id            String   @id @default(cuid())
   studentExamId String
@@ -97,7 +86,6 @@ model StudentAnswer {
   selectedAnswer String
   createdAt     DateTime @default(now())
 
-  // Relations
   studentExam   StudentExam @relation(fields: [studentExamId], references: [id], onDelete: Cascade)
   question      Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
 
